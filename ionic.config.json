@@ -1,0 +1,7 @@
+{
+  "name": "economize",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

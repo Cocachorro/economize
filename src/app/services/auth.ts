@@ -11,10 +11,10 @@ export class Auth {
   private readonly tokenKey = 'economize_token';
 
   login(email: string, senha: string): Observable<{ mensagem: string; token: string }> {
-    return this.http.post<{ mensagem: string; token: string }>(`${this.apiUrl}/aut/login`, { email, senha });
+    return this.http.post<{ mensagem: string; token: string }>(`${this.apiUrl}/auth/login`, { email, senha });
   }
   registrar(nome: string, email: string, senha: string): Observable<{ mensagem: string }> {
-    return this.http.post<{ mensagem: string }>(`${this.apiUrl}/aut/register`, { nome, email, senha });
+    return this.http.post<{ mensagem: string }>(`${this.apiUrl}/auth/register`, { nome, email, senha });
   }
   saveToken(token: string): void {
     localStorage.setItem(this.tokenKey, token);

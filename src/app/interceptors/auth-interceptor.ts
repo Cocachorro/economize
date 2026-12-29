@@ -7,13 +7,11 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(Auth);
   const token = auth.getToken();
 
+  const headers: Record<string, string> = {
+    Accept: 'application/json',
+  };
   if (token) {
-    const reqComToken = req.clone({
-      setHeaders: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-    return next(reqComToken);
+    headers['Authorization'] = `Bearer ${token}`;
   }
-  return next(req);
+  return next(req.clone({ setHeaders: headers }));
 };

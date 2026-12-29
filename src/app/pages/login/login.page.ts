@@ -39,8 +39,8 @@ export class LoginPage {
       error: (err: HttpErrorResponse) => {
         console.log('ERRO COMPLETO:', err);
         this.carregando = false;
-        const body = err.error as { mensagem?: string } | null;
-        this.erroMensagem = body?.mensagem ?? 'Erro ao conectar com API.';
+        const body = err.error as { mensagem?: string; message?: string } | null;
+        this.erroMensagem = body?.mensagem ?? body?.message ?? 'Erro ao conectar com a API.';
       },
     });
   }

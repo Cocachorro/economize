@@ -1,5 +1,5 @@
 import type { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { IonButton, IonCard, IonCardContent, IonContent, IonInput, IonSpinner, IonText } from '@ionic/angular';
@@ -20,38 +20,38 @@ export class CadastroPage {
   email: string = '';
   senha: string = '';
   confirmarSenha: string = '';
-  carregando: boolean = false;
-  erroMensagem: string = '';
-  sucessoMensagem: string = '';
+  carregando = signal(false);
+  erroMensagem = signal('');
+  sucessoMensagem = signal('');
 
   cadastrar(): void {
     const nomeTrim = this.nome.trim();
     const emailTrim = this.email.trim();
     if (!nomeTrim || !emailTrim || !this.senha || !this.confirmarSenha) {
-      this.erroMensagem = 'Preencha todos os campos';
+      this.erroMensagem.set('Preencha todos os campos');
       return;
     }
     if (this.senha !== this.confirmarSenha) {
-      this.erroMensagem = 'As senhas não coincidem.';
+      this.erroMensagem.set('As senhas não coincidem.');
       return;
     }
-    this.carregando = true;
-    this.erroMensagem = '';
-    this.sucessoMensagem = '';
+    this.carregando.set(true);
+    this.erroMensagem.set('');
+    this.sucessoMensagem.set('');
 
     this.auth.registrar(nomeTrim, emailTrim, this.senha).subscribe({
       next: (resposta) => {
-        this.carregando = false;
-        this.sucessoMensagem = resposta.mensagem || 'Conta criada com sucesso! Redirecionando...';
+        this.carregando.set(false);
+        this.sucessoMensagem.set(resposta.mensagem || 'Conta criada com sucesso! Redirecionando...');
 
         setTimeout(() => {
           void this.router.navigateByUrl('/login', { replaceUrl: true });
         }, 1500);
       },
       error: (err: HttpErrorResponse) => {
-        this.carregando = false;
-        const body = err.error as { mensagem?: string } | null;
-        this.erroMensagem = body?.mensagem ?? 'Erro ao conectar com API.';
+        this.carregando.set(false);
+        const body = err.error as { mensagem?: string; message?: string } | null;
+        this.erroMensagem.set(body?.mensagem ?? body?.message ?? 'Erro ao conectar com a API.');
       },
     });
   }

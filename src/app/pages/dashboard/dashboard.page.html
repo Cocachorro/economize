@@ -1,13 +1,146 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>dashboard</ion-title>
+    <ion-title>Economize</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/transacoes" aria-label="Ver transações">
+        <ion-icon slot="icon-only" name="list-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="sair()" aria-label="Sair da conta">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">dashboard</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <div class="dashboard-container">
+    <!-- Seletor de mês e ano -->
+    <div class="periodo-seletor">
+      <ion-button fill="clear" (click)="mesAnterior()" [disabled]="carregando()" aria-label="Mês anterior">
+        <ion-icon slot="icon-only" name="chevron-back-outline"></ion-icon>
+      </ion-button>
+
+      <h2>{{ nomeMes() }} {{ ano() }}</h2>
+
+      <ion-button fill="clear" (click)="mesProximo()" [disabled]="carregando()" aria-label="Próximo mês">
+        <ion-icon slot="icon-only" name="chevron-forward-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+    <!-- Erro -->
+    @if (erroMensagem()) {
+      <ion-card color="danger">
+        <ion-card-content class="erro-box">
+          <p>{{ erroMensagem() }}</p>
+          <ion-button size="small" fill="outline" color="light" (click)="carregarResumo()">
+            Tentar novamente
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    }
+
+    <!-- Carregando -->
+    @if (carregando() && !dados()) {
+      <div class="estado-centro">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Carregando resumo...</p>
+      </div>
+    }
+
+    <!-- Conteúdo principal -->
+    @if (dados(); as resumoDados) {
+      <!-- Card de Saldo -->
+      <ion-card class="card-saldo">
+        <ion-card-content>
+          <span class="label-card">Saldo do mês</span>
+          <h1
+            class="valor-saldo"
+            [class.positivo]="resumoDados.resumo.saldo >= 0"
+            [class.negativo]="resumoDados.resumo.saldo < 0"
+          >
+            {{ formatarMoeda(resumoDados.resumo.saldo) }}
+          </h1>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Cards Entradas e Saídas -->
+      <div class="grid-resumo">
+        <ion-card class="card-mini">
+          <ion-card-content>
+            <div class="mini-topo entrada">
+              <ion-icon name="arrow-up-circle-outline"></ion-icon>
+              <span>Entradas</span>
+            </div>
+            <strong class="valor-mini">
+              {{ formatarMoeda(resumoDados.resumo.total_entradas) }}
+            </strong>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-card class="card-mini">
+          <ion-card-content>
+            <div class="mini-topo saida">
+              <ion-icon name="arrow-down-circle-outline"></ion-icon>
+              <span>Saídas</span>
+            </div>
+            <strong class="valor-mini">
+              {{ formatarMoeda(resumoDados.resumo.total_saidas) }}
+            </strong>
+          </ion-card-content>
+        </ion-card>
+      </div>
+
+      <!-- Gastos por Categoria -->
+      <div class="secao-titulo">
+        <h3>Gastos por categoria</h3>
+        @if (carregando()) {
+          <ion-spinner name="dots"></ion-spinner>
+        }
+      </div>
+
+      @if (resumoDados.gastos_por_categoria.length === 0) {
+        <ion-card>
+          <ion-card-content class="vazio-texto">
+            <ion-text color="medium">
+              <p>Nenhum gasto registrado em {{ nomeMes() }} de {{ ano() }}.</p>
+            </ion-text>
+          </ion-card-content>
+        </ion-card>
+      } @else {
+        <ion-card>
+          <ion-card-content class="lista-categorias">
+            @for (cat of resumoDados.gastos_por_categoria; track cat.id_categoria) {
+              <div class="categoria-item">
+                <div class="categoria-topo">
+                  <div class="categoria-info">
+                    <span class="icone-badge" [style.background-color]="cat.cor">
+                      <ion-icon [name]="cat.icone"></ion-icon>
+                    </span>
+                    <div>
+                      <strong>{{ cat.nome }}</strong>
+                      <small>{{ cat.quantidade }} {{ cat.quantidade === 1 ? 'lançamento' : 'lançamentos' }}</small>
+                    </div>
+                  </div>
+                  <div class="categoria-valores">
+                    <strong>{{ formatarMoeda(cat.total) }}</strong>
+                    <small>{{ cat.percentual }}%</small>
+                  </div>
+                </div>
+
+                <ion-progress-bar
+                  [value]="cat.percentual / 100"
+                  [style.--progress-background]="cat.cor"
+                ></ion-progress-bar>
+              </div>
+            }
+          </ion-card-content>
+        </ion-card>
+      }
+
+      <!-- Atalho para Transações -->
+      <ion-button class="ion-margin-top" expand="block" routerLink="/transacoes">
+        Ver extrato e lançamentos
+      </ion-button>
+    }
+  </div>
 </ion-content>

@@ -1,5 +1,5 @@
 import type { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { IonButton, IonCard, IonCardContent, IonContent, IonInput, IonSpinner, IonText } from '@ionic/angular';
@@ -18,29 +18,28 @@ export class LoginPage {
 
   email: string = '';
   senha: string = '';
-  carregando: boolean = false;
-  erroMensagem: string = '';
+  carregando = signal(false);
+  erroMensagem = signal('');
 
   entrar(): void {
     const emailTrim = this.email.trim();
     if (!emailTrim || !this.senha) {
-      this.erroMensagem = 'Preencha e-mail e senha';
+      this.erroMensagem.set('Preencha e-mail e senha');
       return;
     }
-    this.carregando = true;
-    this.erroMensagem = '';
+    this.carregando.set(true);
+    this.erroMensagem.set('');
 
     this.auth.login(emailTrim, this.senha).subscribe({
       next: (resposta) => {
         this.auth.saveToken(resposta.token);
-        this.carregando = false;
+        this.carregando.set(false);
         void this.router.navigateByUrl('/dashboard', { replaceUrl: true });
       },
       error: (err: HttpErrorResponse) => {
-        console.log('ERRO COMPLETO:', err);
-        this.carregando = false;
+        this.carregando.set(false);
         const body = err.error as { mensagem?: string; message?: string } | null;
-        this.erroMensagem = body?.mensagem ?? body?.message ?? 'Erro ao conectar com a API.';
+        this.erroMensagem.set(body?.mensagem ?? body?.message ?? 'Erro ao conectar com a API.');
       },
     });
   }

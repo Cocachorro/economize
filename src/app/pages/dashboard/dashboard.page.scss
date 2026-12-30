@@ -1,0 +1,189 @@
+.dashboard-container {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.periodo-seletor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+}
+
+.estado-centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 16px;
+  color: var(--ion-color-medium);
+}
+
+.erro-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}
+
+.card-saldo {
+  margin: 0 0 12px;
+  text-align: center;
+
+  .label-card {
+    font-size: 0.85rem;
+    color: var(--ion-color-medium);
+  }
+
+  .valor-saldo {
+    margin: 6px 0 0;
+    font-size: 2rem;
+    font-weight: 700;
+
+    &.positivo {
+      color: var(--ion-color-success);
+    }
+
+    &.negativo {
+      color: var(--ion-color-danger);
+    }
+  }
+}
+
+.grid-resumo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.card-mini {
+  margin: 0;
+
+  .mini-topo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+
+    ion-icon {
+      font-size: 1.15rem;
+    }
+
+    &.entrada {
+      color: var(--ion-color-success);
+    }
+
+    &.saida {
+      color: var(--ion-color-danger);
+    }
+  }
+
+  .valor-mini {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+}
+
+.secao-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 4px 8px;
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+}
+
+.vazio-texto {
+  text-align: center;
+  padding: 20px 12px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.lista-categorias {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.categoria-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  ion-progress-bar {
+    height: 6px;
+    border-radius: 4px;
+  }
+}
+
+.categoria-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.categoria-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  strong {
+    display: block;
+    font-size: 0.95rem;
+  }
+
+  small {
+    color: var(--ion-color-medium);
+    font-size: 0.78rem;
+  }
+}
+
+.icone-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+
+  ion-icon {
+    font-size: 1.2rem;
+  }
+}
+
+.categoria-valores {
+  text-align: right;
+
+  strong {
+    display: block;
+    font-size: 0.95rem;
+  }
+
+  small {
+    color: var(--ion-color-medium);
+    font-size: 0.78rem;
+  }
+}

@@ -1,13 +1,160 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>transacoes</ion-title>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/dashboard" aria-label="Voltar ao dashboard">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Transações</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="sair()" aria-label="Sair da conta">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">transacoes</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <div class="transacoes-container">
+    <!-- Seletor de mês e ano -->
+    <div class="periodo-seletor">
+      <ion-button fill="clear" (click)="mesAnterior()" [disabled]="carregando()" aria-label="Mês anterior">
+        <ion-icon slot="icon-only" name="chevron-back-outline"></ion-icon>
+      </ion-button>
+
+      <h2>{{ nomeMes() }} {{ ano() }}</h2>
+
+      <ion-button fill="clear" (click)="mesProximo()" [disabled]="carregando()" aria-label="Próximo mês">
+        <ion-icon slot="icon-only" name="chevron-forward-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+    <!-- Filtros -->
+    <ion-card class="card-filtros">
+      <ion-card-content>
+        <ion-segment
+          [ngModel]="filtroTipo()"
+          (ngModelChange)="aoMudarTipo($event)"
+        >
+          <ion-segment-button value="">
+            <ion-label>Todas</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="entrada">
+            <ion-label>Entradas</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="saida">
+            <ion-label>Saídas</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+
+        <div class="filtro-linha">
+          <ion-select
+            label="Categoria"
+            label-placement="stacked"
+            interface="popover"
+            [ngModel]="filtroCat()"
+            (ngModelChange)="filtroCat.set($event); aplicarFiltros()"
+          >
+            <ion-select-option [value]="null">Todas as categorias</ion-select-option>
+            @for (cat of categoriasFiltradas(); track cat.id_categoria) {
+              <ion-select-option [value]="cat.id_categoria">
+                {{ cat.nome }}
+              </ion-select-option>
+            }
+          </ion-select>
+
+          @if (filtroTipo() !== '' || filtroCat() !== null) {
+            <ion-button fill="clear" size="small" color="medium" (click)="removerFiltro()">
+              Limpar
+            </ion-button>
+          }
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Erro -->
+    @if (erroMensagem()) {
+      <ion-card color="danger">
+        <ion-card-content class="erro-box">
+          <p>{{ erroMensagem() }}</p>
+          <ion-button size="small" fill="outline" color="light" (click)="carregarTrans()">
+            Tentar novamente
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    }
+
+    <!-- Carregando -->
+    @if (carregando() && transacoes().length === 0) {
+      <div class="estado-centro">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Carregando transações...</p>
+      </div>
+    }
+
+    <!-- Lista vazia -->
+    @if (!carregando() && transacoes().length === 0 && !erroMensagem()) {
+      <ion-card>
+        <ion-card-content class="vazio-texto">
+          <ion-text color="medium">
+            <p>Nenhuma transação encontrada em {{ nomeMes() }} de {{ ano() }}.</p>
+          </ion-text>
+        </ion-card-content>
+      </ion-card>
+    }
+
+    <!-- Extrato -->
+    @if (transacoes().length > 0) {
+      <div class="secao-titulo">
+        <h3>Extrato ({{ transacoes().length }})</h3>
+        @if (carregando()) {
+          <ion-spinner name="dots"></ion-spinner>
+        }
+      </div>
+
+      <ion-card class="card-lista">
+        <ion-card-content class="lista-transacoes">
+          @for (t of transacoes(); track t.id_transacao) {
+            <div class="transacao-item">
+              <div class="transacao-esquerda">
+                <span
+                  class="icone-badge"
+                  [style.background-color]="t.categoria?.cor || '#6c757d'"
+                >
+                  <ion-icon [name]="t.categoria?.icone || 'pricetag-outline'"></ion-icon>
+                </span>
+
+                <div class="transacao-info">
+                  <strong>{{ t.descricao }}</strong>
+                  <small>
+                    {{ t.categoria?.nome || 'Sem categoria' }} • {{ formatarData(t.data_transacao) }}
+                  </small>
+                </div>
+              </div>
+
+              <div class="transacao-direita">
+                <strong
+                  class="transacao-valor"
+                  [class.entrada]="t.tipo === 'entrada'"
+                  [class.saida]="t.tipo === 'saida'"
+                >
+                  {{ t.tipo === 'entrada' ? '+' : '-' }} {{ formatarMoeda(t.valor) }}
+                </strong>
+
+                <ion-button
+                  fill="clear"
+                  color="danger"
+                  size="small"
+                  (click)="deleteTrans(t.id_transacao)"
+                  aria-label="Excluir transação"
+                >
+                  <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+                </ion-button>
+              </div>
+            </div>
+          }
+        </ion-card-content>
+      </ion-card>
+    }
+  </div>
 </ion-content>

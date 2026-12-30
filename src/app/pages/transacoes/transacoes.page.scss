@@ -1,0 +1,161 @@
+.transacoes-container {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.periodo-seletor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+}
+
+.card-filtros {
+  margin: 0 0 14px;
+
+  ion-segment {
+    margin-bottom: 12px;
+  }
+}
+
+.filtro-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  ion-select {
+    flex: 1;
+  }
+}
+
+.estado-centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 16px;
+  color: var(--ion-color-medium);
+}
+
+.erro-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}
+
+.vazio-texto {
+  text-align: center;
+  padding: 20px 12px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.secao-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 4px;
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+}
+
+.card-lista {
+  margin: 0;
+}
+
+.lista-transacoes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.transacao-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(var(--ion-text-color-rgb, 255, 255, 255), 0.08);
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+.transacao-esquerda {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.icone-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+
+  ion-icon {
+    font-size: 1.2rem;
+  }
+}
+
+.transacao-info {
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  small {
+    color: var(--ion-color-medium);
+    font-size: 0.78rem;
+  }
+}
+
+.transacao-direita {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.transacao-valor {
+  font-size: 0.92rem;
+  white-space: nowrap;
+
+  &.entrada {
+    color: var(--ion-color-success);
+  }
+
+  &.saida {
+    color: var(--ion-color-danger);
+  }
+}

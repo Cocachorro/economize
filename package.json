@@ -8,6 +8,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
+    "watch:android": "adb reverse tcp:8100 tcp:8100 && ionic cap run android -l --host=127.0.0.1 --port=8100",
+    "android": "ionic build && npx cap sync android && npx cap run android",
     "lint": "npm run eslint && npm run typecheck:e2e && npm run prettier -- --check",
     "lint:fix": "npm run eslint -- --fix && npm run prettier -- --write",
     "eslint": "ng lint --max-warnings 0",
